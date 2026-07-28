@@ -1,0 +1,236 @@
+nav a[aria-current="page"]::after { right: 0; }
+
+.about-hero {
+  min-height: 720px;
+  grid-template-columns: 56% 44%;
+}
+.about-hero .hero-art { min-height: 720px; }
+.about-hero .hero-portrait {
+  right: 0;
+  height: 135%;
+}
+.about-hero .intro {
+  min-height: 720px;
+  padding: clamp(65px, 9vw, 140px) clamp(38px, 7vw, 112px);
+}
+
+.about-story,
+.practice-section,
+.experience-section {
+  padding: clamp(82px, 10vw, 150px) clamp(24px, 6vw, 108px);
+  border-bottom: 1px solid var(--line);
+}
+
+.about-story,
+.experience-section {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.42fr) minmax(0, 1.58fr);
+  gap: clamp(48px, 10vw, 160px);
+}
+
+.about-section-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+.about-section-label .eyebrow { margin: 0; }
+.about-section-label > span {
+  color: var(--orange);
+  font: italic 29px/1 "DM Serif Display", serif;
+}
+
+.about-copy h2,
+.experience-content > h2,
+.downloads-heading h2 {
+  max-width: 920px;
+  margin: 0;
+  font: clamp(38px, 4.2vw, 62px)/1.03 "DM Serif Display", serif;
+  letter-spacing: -0.045em;
+}
+
+.copy-columns {
+  max-width: 920px;
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(30px, 5vw, 72px);
+}
+.copy-columns p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.practice-section { background: var(--paper); }
+.practice-section > .about-section-label { margin-bottom: 58px; }
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--ink);
+}
+.practice-card {
+  min-height: 440px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.practice-card + .practice-card { border-left: 1px solid var(--ink); }
+.practice-card::after {
+  content: "";
+  width: 230px;
+  height: 230px;
+  position: absolute;
+  right: -75px;
+  bottom: -85px;
+  z-index: -1;
+  border-radius: 50%;
+  background: rgba(252, 251, 244, 0.7);
+  transition: transform 0.3s ease;
+}
+.practice-card:hover::after { transform: scale(1.18); }
+.practice-card > span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.practice-card h2 {
+  margin: auto 0 16px;
+  font: clamp(34px, 3.4vw, 48px)/1.04 "DM Serif Display", serif;
+}
+.practice-card p { max-width: 340px; margin: 0 0 36px; line-height: 1.55; }
+.practice-card strong { font-size: 13px; }
+.illustration-card { background: var(--blue); }
+.design-card { background: var(--yellow); }
+.mural-card { background: var(--orange); color: var(--cream); }
+
+.experience-list { margin-top: 64px; }
+.experience-list article {
+  padding: 25px 0;
+  display: grid;
+  grid-template-columns: 0.45fr 0.8fr 1fr;
+  gap: 24px;
+  border-top: 1px solid var(--ink);
+}
+.experience-list article:last-child { border-bottom: 1px solid var(--ink); }
+.experience-list p {
+  margin: 3px 0 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.experience-list h3 { margin: 0; font: 22px/1.2 "DM Serif Display", serif; }
+.experience-list span { font-size: 14px; line-height: 1.55; }
+.experience-description { display: grid; gap: 13px; }
+.experience-note {
+  max-width: 720px;
+  margin: 38px 0 0;
+  padding: 18px 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.downloads-section {
+  padding: clamp(92px, 11vw, 165px) clamp(24px, 6vw, 108px);
+  background: var(--pink);
+}
+.downloads-heading {
+  display: grid;
+  grid-template-columns: 0.35fr 1fr 0.65fr;
+  gap: clamp(30px, 6vw, 90px);
+  align-items: start;
+  margin-bottom: 70px;
+}
+.downloads-heading .eyebrow { margin: 7px 0 0; }
+.downloads-heading p:last-child { margin: 7px 0 0; font-size: 15px; line-height: 1.6; }
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--ink);
+}
+.download-grid--cv {
+  max-width: 920px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.download-card {
+  min-height: 290px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.download-card + .download-card { border-left: 1px solid var(--ink); }
+.download-card:hover { background: var(--ink); color: var(--cream); }
+.download-card span {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.download-card h3 {
+  margin: auto 0 12px;
+  font: 27px/1.1 "DM Serif Display", serif;
+}
+.download-card p { min-height: 58px; margin: 0 0 24px; font-size: 13px; line-height: 1.45; }
+.download-card strong { font-size: 12px; }
+.cv-download { background: var(--blue); }
+.complete-download {
+  grid-column: 1 / -1;
+  min-height: 210px;
+  border-top: 1px solid var(--ink);
+  border-left: 0 !important;
+  display: grid;
+  grid-template-columns: 0.65fr 1fr 1fr 0.75fr;
+  gap: 30px;
+  align-items: center;
+}
+.complete-download h3,
+.complete-download p { margin: 0; min-height: 0; }
+.complete-download strong { text-align: right; }
+
+@media (max-width: 980px) {
+  .about-story,
+  .experience-section { grid-template-columns: 1fr; }
+  .about-section-label { max-width: 220px; }
+  .practice-grid { grid-template-columns: 1fr; }
+  .practice-card { min-height: 350px; }
+  .practice-card + .practice-card { border-top: 1px solid var(--ink); border-left: 0; }
+  .downloads-heading { grid-template-columns: 1fr; }
+  .download-grid { grid-template-columns: repeat(2, 1fr); }
+  .download-card:nth-child(3) { border-left: 0; }
+  .download-card:nth-child(n+3) { border-top: 1px solid var(--ink); }
+  .complete-download { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 900px) {
+  .about-hero { grid-template-columns: 1fr; }
+  .about-hero .hero-art { min-height: 62vh; }
+}
+
+@media (max-width: 700px) {
+  .about-hero,
+  .about-hero .hero-art,
+  .about-hero .intro { min-height: auto; }
+  .about-hero .hero-art { min-height: 480px; }
+  .about-hero .hero-portrait { right: 0; height: 125%; }
+  .copy-columns { grid-template-columns: 1fr; margin-top: 42px; }
+  .experience-list article { grid-template-columns: 1fr; gap: 10px; }
+  .download-grid { grid-template-columns: 1fr; }
+  .download-card,
+  .download-card:nth-child(3) { border-top: 1px solid var(--ink); border-left: 0; }
+  .download-card:first-child { border-top: 0; }
+  .complete-download { grid-template-columns: 1fr; min-height: 320px; }
+  .complete-download strong { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .practice-card::after,
+  .download-card { transition: none; }
+}

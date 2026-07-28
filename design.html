@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Graphic design and art direction portfolio of Gargi Shingte." />
+    <title>Design — Gargi Shingte</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="category-pages.css?v=20260728f" />
+  <script src="i18n.js?v=20260728d" defer></script></head>
+  <body style="--page-color:#3e51e1;--page-accent:#f8f792;--page-type:#fcfbf4">
+    <header class="site-header">
+      <a class="wordmark wordmark--image" href="index.html" aria-label="Gargi Shingte, home"><img class="wordmark-logo" src="assets/branding/gargi-shingte-name-logo.webp?v=20260728a" alt="" data-no-lightbox /></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><i></i><i></i></button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="design.html" aria-current="page">Design</a>
+        <a href="murals.html">Murals</a>
+        <a href="illustration.html">Illustration</a>
+        <a href="about.html">About</a>
+        <a href="mailto:gargi.shingte@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="category-hero">
+        <div class="category-copy">
+          <p class="eyebrow">01 / Design &amp; Art Direction</p>
+          <h1>Clear ideas, made visible.</h1>
+          <p>Focused work across editorial, interactive design, event identity, advertising, and motion—created for in-house teams and international campaigns.</p>
+        </div>
+      </section>
+
+      <section class="portfolio">
+        <div class="filter-bar">
+          <div class="filters" role="group" aria-label="Filter design projects">
+            <button class="active" data-filter="all" aria-pressed="true">All</button>
+            <button data-filter="editorial" aria-pressed="false">Editorial</button>
+            <button data-filter="interactive" aria-pressed="false">Interactive</button>
+            <button data-filter="event" aria-pressed="false">Event identity</button>
+            <button data-filter="advertising" aria-pressed="false">Advertising</button>
+            <button data-filter="motion" aria-pressed="false">Motion &amp; video</button>
+          </div>
+          <p class="result-count" aria-live="polite"></p>
+        </div>
+
+        <div class="projects">
+          <a class="project-card" data-category="editorial" href="projects/editorial-sales-publication.html"><div class="project-image project-cover"><img src="assets/images/design/optimized/editorial/editorial-overview.webp" alt="Editorial formulation publication displayed as a complete collection of spreads" /><span>Editorial</span></div><div class="project-info"><div><h2>Brand-Coherent Editorial Campaign</h2><p>Editorial design · Art direction · Campaign adaptation</p></div></div></a>
+          <a class="project-card" data-category="interactive" href="projects/cube-fold-sales-brochure.html"><div class="project-image project-cover"><img src="assets/images/design/optimized/interaction/interaction-open-guide.webp" alt="Preservative guide opened into its flower-like cube-fold format" /><span>Interactive design</span></div><div class="project-info"><div><h2>Cube-Fold Sales Brochure</h2><p>Trade fair collateral · Information design</p></div></div></a>
+          <a class="project-card" data-category="event" href="projects/shanghai-anniversary-identity.html"><div class="project-image project-cover"><img src="assets/images/design/optimized/event/event-logo-dark.webp" alt="Ten years of Cosphatec Shanghai anniversary identity" /><span>Event identity</span></div><div class="project-info"><div><h2>10-Year Anniversary Campaign</h2><p>Identity · Campaign · Merchandise · Social</p></div></div></a>
+          <a class="project-card" data-category="advertising" href="projects/advertising-marketing-assets.html"><div class="project-image project-cover"><img src="assets/images/design/optimized/advertising/advertising-banner-overview.webp" alt="Coordinated advertising banner designs shown as a campaign family" /><span>Advertising</span></div><div class="project-info"><div><h2>Advertising Campaign Assets</h2><p>Campaign design · Art direction · AI-assisted visuals</p></div></div></a>
+          <a class="project-card" data-category="motion" href="projects/motion-video.html"><div class="project-image project-cover"><img src="assets/images/design/optimized/motion/motion-explainer.webp?v=20260728a" alt="Motion and video portfolio frames combining product footage and 2D explainer animation" /><span>Motion &amp; video</span></div><div class="project-info"><div><h2>Motion &amp; Video Design</h2><p>Motion design · Storyboarding · Editing · Production</p></div></div></a>
+        </div>
+        <p class="empty-state">No projects in this category yet.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Have a design project in mind?</p>
+      <a href="mailto:gargi.shingte@gmail.com">gargi.shingte@gmail.com</a>
+      <small>© <span id="year"></span> Gargi Shingte</small>
+    </footer>
+    <script src="category-pages.js"></script>
+</body>
+</html>
