@@ -515,6 +515,17 @@
     toggle.title = germanActive ? "English" : "Deutsch";
   }
 
+  function updateLanguageLinks() {
+    document.querySelectorAll("[data-language-href-en][data-language-href-de]").forEach((link) => {
+      link.setAttribute(
+        "href",
+        currentLanguage === "de"
+          ? link.dataset.languageHrefDe
+          : link.dataset.languageHrefEn
+      );
+    });
+  }
+
   function applyLanguage(language, persist = true) {
     currentLanguage = language === "de" ? "de" : "en";
     document.documentElement.lang = currentLanguage;
@@ -528,6 +539,7 @@
       ? translations.get(englishTitle) || englishTitle
       : englishTitle;
 
+    updateLanguageLinks();
     updateToggle();
     if (persist) rememberLanguage(currentLanguage);
   }
