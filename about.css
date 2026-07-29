@@ -4,7 +4,23 @@ nav a[aria-current="page"]::after { right: 0; }
   min-height: 720px;
   grid-template-columns: 56% 44%;
 }
-.about-hero .hero-art { min-height: 720px; }
+.about-hero .hero-art {
+  min-height: 720px;
+  background: var(--cream) url("assets/video/hero-background-poster.png") center / cover no-repeat;
+}
+.about-hero-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+.about-hero .hero-art--portrait::after {
+  z-index: 1;
+}
 .about-hero .hero-portrait {
   right: 0;
   height: 135%;
@@ -329,6 +345,10 @@ nav a[aria-current="page"]::after { right: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .about-hero-video {
+    display: none;
+  }
+
   .practice-card::after,
   .experience-downloads a,
   .logo-list img { transition: none; }
