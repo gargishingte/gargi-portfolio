@@ -423,7 +423,7 @@ h1, h2, h3 { color: var(--heading); }
 
 footer { padding: 72px clamp(24px, 6vw, 108px) 35px; background: var(--ink); color: var(--cream); }
 footer p { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
-footer > a { color: var(--pink); font: 600 clamp(26px, 3.2vw, 48px)/1.25 "Chillax", "Supreme", sans-serif; }
+footer > a { color: #fff; font: 600 clamp(26px, 3.2vw, 48px)/1.25 "Chillax", "Supreme", sans-serif; }
 footer small { display: block; margin-top: 70px; opacity: 0.65; }
 
 @media (max-width: 900px) {

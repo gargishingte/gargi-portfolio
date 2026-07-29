@@ -154,7 +154,7 @@ h1 { margin: 0; max-width: 620px; font: 600 clamp(35px, 3vw, 40px)/1.08 "Chillax
 
 footer { background: var(--ink); color: var(--cream); padding: 72px clamp(24px, 6vw, 108px) 35px; }
 footer p { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .14em; }
-footer > a { font: 600 clamp(26px, 3.2vw, 48px)/1.25 "Chillax", "Supreme", sans-serif; color: var(--pink); }
+footer > a { font: 600 clamp(26px, 3.2vw, 48px)/1.25 "Chillax", "Supreme", sans-serif; color: #fff; }
 footer small { display: block; margin-top: 80px; opacity: .65; }
 
 @media (max-width: 1080px) {
