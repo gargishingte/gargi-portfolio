@@ -1,9 +1,26 @@
+const pageReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const heroVideo = document.querySelector('.work-hero-video');
+
+if (heroVideo) {
+  function syncHeroVideo() {
+    if (pageReducedMotion.matches || document.hidden) {
+      heroVideo.pause();
+    } else {
+      heroVideo.play().catch(() => {});
+    }
+  }
+
+  pageReducedMotion.addEventListener('change', syncHeroVideo);
+  document.addEventListener('visibilitychange', syncHeroVideo);
+  syncHeroVideo();
+}
+
 const feature = document.querySelector('.work-feature');
 
 if (feature) {
   const slides = Array.from(feature.querySelectorAll('.work-feature-slide'));
   const controls = Array.from(feature.querySelectorAll('.work-feature-controls button'));
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = pageReducedMotion;
   let activeIndex = 0;
   let rotation;
 

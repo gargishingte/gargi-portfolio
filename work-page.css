@@ -4,14 +4,42 @@
 }
 
 .work-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(420px, .92fr);
   grid-template-rows: auto auto;
   column-gap: clamp(44px, 6vw, 104px);
   row-gap: 24px;
   padding: clamp(24px, 3vw, 42px) clamp(24px, 6vw, 108px) clamp(44px, 4vw, 64px);
-  background: transparent;
+  background: var(--cream) url("assets/video/hero-background-poster.png") center / cover no-repeat;
   border-bottom: 1px solid var(--line);
+}
+
+.work-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(252, 251, 244, .5) 0%, rgba(252, 251, 244, .2) 58%, rgba(252, 251, 244, .08) 100%);
+  pointer-events: none;
+}
+
+.work-hero-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.work-hero > :not(.work-hero-video) {
+  position: relative;
+  z-index: 1;
 }
 
 .work-hero-copy {
@@ -465,6 +493,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .work-hero-video {
+    display: none;
+  }
+
   .work-feature-slide,
   .work-feature-slide img,
   .work-feature-controls button,
