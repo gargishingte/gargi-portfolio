@@ -10,7 +10,6 @@ const projectGroups = {
       story: 'The publication’s visual language was defined through typography, section dividers, colour hierarchy and structured page layouts. Image research, colour grading and AI-assisted visual development helped create a consistent image style throughout the publication. The editorial system was then adapted into a coordinated social media campaign, allowing the same content and visual identity to work across print and digital formats.',
       outcome: 'The publication received positive feedback across the company’s international offices and went into a second print run.',
       client: 'Cosphatec GmbH · Hamburg, Germany',
-      year: 'Portfolio 2026',
       isReal: true,
       colors: ['#1f285b', '#a39cf6', '#9fdfbd', '#fcfbf4'],
       images: [
@@ -31,7 +30,6 @@ const projectGroups = {
       story: 'The original information was dense and difficult to navigate in a conventional brochure format. I developed an interactive cube-fold structure that separates the content into connected panels, allowing users to explore different product and formulation combinations more intuitively. Colour hierarchy, contrast and spatial organisation were used to simplify the technical information.',
       outcome: 'The brochure debuted at in-cosmetics Global 2026 in Paris and was subsequently adopted by the company’s German and French teams as a core sales and client-communication tool.',
       client: 'Cosphatec GmbH · Hamburg, Germany',
-      year: 'April 2026',
       isReal: true,
       colors: ['#eef0fa', '#3e51e1', '#a39cf6', '#1f285b'],
       images: [
@@ -52,7 +50,6 @@ const projectGroups = {
       story: 'I designed an anniversary mark that combines the numeral ten with the brand’s signature magnolia and the city flower of Shanghai. The identity was developed into a flexible campaign system for events, trade fairs, digital screens, merchandise and international client communications.',
       outcome: 'The anniversary mark became the centre of a year-long campaign, creating a recognisable visual presence across physical and digital touchpoints.',
       client: 'Cosphatec GmbH · Hamburg, Germany',
-      year: '10th anniversary',
       isReal: true,
       colors: ['#a39cf6', '#1f285b', '#3e51e1', '#1f285b'],
       images: [
@@ -72,12 +69,11 @@ const projectGroups = {
       story: 'I created campaign assets across a wide range of formats, including product advertorials, flyers, posters, banners, brochures and digital screens. Photography, image manipulation and AI-assisted visual development were combined to create distinctive campaign imagery while maintaining alignment with the wider brand identity.',
       outcome: 'The work established a consistent stream of brand-led communication across multiple campaigns, markets and formats, supporting both individual product stories and larger international events.',
       client: 'Cosphatec GmbH · Hamburg, Germany',
-      year: 'Two-year body of work',
       isReal: true,
       colors: ['#f26f66', '#3e51e1', '#1f285b', '#1f285b'],
       images: [
         'assets/images/design/optimized/advertising/advertising-billboard-event.webp',
-        'assets/images/design/optimized/advertising/advertising-flyer-pair.webp',
+        'assets/images/design/optimized/advertising/advertising-square-flyers.webp',
         'assets/images/design/optimized/advertising/advertising-timeline-editorial.webp'
       ]
     },
@@ -91,7 +87,6 @@ const projectGroups = {
       story: 'For the 2D explainer video, I developed the visual narrative through storyboarding, illustration and animation to translate technical information. The product launch and formulation video combined footage selection, visual sequencing and editing to present the product and its development process in a concise, engaging format.',
       outcome: 'The two projects demonstrate complementary motion skills: using illustration and animation to explain complex ideas, and using filmed content and editing to create polished product-focused communication.',
       client: 'Cosphatec GmbH · Hamburg, Germany',
-      year: 'Portfolio 2026',
       isReal: true,
       colors: ['#f8f792', '#3e51e1', '#9fdfbd', '#1f285b'],
       images: [
@@ -111,7 +106,6 @@ const projectGroups = {
       story: 'The visual development began with loose sketches exploring character movement, relationships and page rhythm. Original marks and painted textures were made by hand, then refined and assembled digitally to preserve the spontaneity of analog media while giving every spread a clear narrative focus.',
       outcome: 'The final artwork was published by Zula Tribe as a complete picture book, carrying the tactile quality of paint and pencil from the earliest studies through to the printed pages.',
       client: 'Zula Tribe',
-      year: 'Published children’s book',
       isReal: true,
       colors: ['#eef0fa', '#3e51e1', '#a39cf6', '#1f285b'],
       heroImage: 'assets/images/Illustration/optimized/zula/zula-process-03-final.webp?v=20260728c',
@@ -121,7 +115,7 @@ const projectGroups = {
         'assets/images/Illustration/optimized/zula/zula-process-03-final.webp?v=20260728c',
         'assets/images/Illustration/optimized/zula/zula-published-cover.webp?v=20260728c'
       ],
-      captions: ['Process 1 — composition sketch', 'Process 2 — analog painting', 'Process 3 — finished illustration', 'Published book']
+      captions: ['Process 1 - composition sketch', 'Process 2 - analog painting', 'Process 3 - finished illustration', 'Published book']
     },
     {
       slug: 'editorial-perspectives',
@@ -196,6 +190,7 @@ const projectGroups = {
       outcome: 'I designed and hand-painted the mural entirely on site, creating a distinctive visual focal point and a memorable backdrop for the café’s guests.',
       client: 'Sufna',
       location: 'Beachside café',
+      software: 'Procreate',
       isReal: true,
       colors: ['#1f285b', '#3e51e1', '#a39cf6', '#fcfbf4'],
       heroImage: 'assets/images/Murals/optimized/sufna/sufna-night-view.webp',
@@ -218,6 +213,7 @@ const projectGroups = {
       outcome: 'I designed and hand-painted the mural on site, transforming a functional workplace wall into a vibrant expression of the Naturals brand and its product story.',
       client: 'Naturals Ice Cream',
       location: 'Naturals Ice Cream Headquarters, Mumbai',
+      software: 'Procreate',
       isReal: true,
       colors: ['#eef0fa', '#3e51e1', '#a39cf6', '#1f285b'],
       heroImage: 'assets/images/Murals/optimized/naturals-hq/naturals-hq-overview.webp',
@@ -239,6 +235,7 @@ const projectGroups = {
       outcome: 'I designed and hand-painted the mural on site, transforming the wall into an inviting focal point that strengthens the resort’s connection to its natural surroundings.',
       client: 'Simrose',
       location: 'Simrose Resort, Agonda, South Goa',
+      software: 'Procreate',
       isReal: true,
       colors: ['#a39cf6', '#f8f792', '#3e51e1', '#1f285b'],
       heroImage: 'assets/images/Murals/optimized/simrose/simrose-overview.webp',
@@ -246,30 +243,6 @@ const projectGroups = {
         'assets/images/Murals/optimized/simrose/simrose-overview.webp'
       ],
       captions: ['Completed tropical mural']
-    },
-    {
-      slug: 'naturals-outlet',
-      title: 'Ice Cream Retail Outlet Mural',
-      type: 'Retail Mural',
-      services: 'Collaborative On-site Hand Painting · Mural Execution',
-      phrase: 'A collaborative retail mural',
-      intro: 'A hand-painted retail mural created for a Naturals Ice Cream outlet in South Mumbai, translating the brand’s natural ingredients and playful character into an engaging customer-facing environment.',
-      story: 'The mural features fruit, flowers, botanical forms and bold hand-painted lettering across a long feature wall. The original mural design was created by Naturals brand manager Harpreet Pahwa. The on-site painting and execution were completed collaboratively by Harpreet and me.',
-      outcome: 'The completed mural gives the outlet a distinctive visual landmark while connecting the retail space to the ingredients, flavours and personality associated with the Naturals brand.',
-      client: 'Naturals Ice Cream',
-      location: 'Naturals Ice Cream retail outlet, South Mumbai',
-      credit: 'Harpreet Pahwa, Naturals Brand Manager',
-      isReal: true,
-      colors: ['#1f285b', '#f8f792', '#a39cf6', '#fcfbf4'],
-      heroImage: 'assets/images/Murals/optimized/naturals-outlet/naturals-outlet-overview.webp',
-      images: [
-        'assets/images/Murals/optimized/naturals-outlet/naturals-outlet-overview.webp',
-        'assets/images/Murals/optimized/naturals-outlet/naturals-outlet-painting.webp',
-        'assets/images/Murals/optimized/naturals-outlet/naturals-outlet-portrait.webp',
-        'assets/images/Murals/optimized/naturals-outlet/naturals-outlet-progress.webp',
-        'assets/images/Murals/optimized/naturals-outlet/naturals-outlet-detail.webp'
-      ],
-      captions: ['Completed mural', 'Painting process', 'Finished wall in context', 'On-site production', 'Lettering and botanical detail']
     }
   ]
 };
@@ -290,7 +263,6 @@ if (!project) {
   document.body.innerHTML = '<main style="padding:3rem;font-family:sans-serif"><h1>Project not found</h1><p><a href="../index.html">Return to the portfolio</a></p></main>';
 } else {
   const categoryNames = { design: 'Design', illustration: 'Illustration', murals: 'Murals' };
-  const categoryFiles = { design: 'design.html', illustration: 'illustration.html', murals: 'murals.html' };
   const group = projectGroups[categoryKey];
   const projectIndex = group.findIndex((item) => item.slug === project.slug);
   const previous = group[(projectIndex - 1 + group.length) % group.length];
@@ -327,26 +299,21 @@ if (!project) {
   document.documentElement.style.setProperty('--project-b', shapeB);
   document.documentElement.style.setProperty('--project-type', typeColor);
 
-  const navLink = (key, label) =>
-    `<a href="../${categoryFiles[key]}"${key === categoryKey ? ' aria-current="page"' : ''}>${label}</a>`;
-
   document.body.innerHTML = `
     <header class="site-header">
-      <a class="wordmark wordmark--image" href="../index.html" aria-label="Gargi Shingte, home"><img class="wordmark-logo" src="../assets/branding/gargi-shingte-name-logo.webp?v=20260728a" alt="" data-no-lightbox /></a>
+      <a class="wordmark" href="../index.html" aria-label="Gargi Shingte, home">Gargi<span>.</span></a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><i></i><i></i></button>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        ${navLink('design', 'Design')}
-        ${navLink('murals', 'Murals')}
-        ${navLink('illustration', 'Illustration')}
+        <a href="../index.html" aria-current="page">Work</a>
         <a href="../about.html">About</a>
-        <a href="mailto:gargi.shingte@gmail.com">Contact</a>
+        <a href="../contact.html">Contact</a>
       </nav>
     </header>
 
     <main>
       <section class="project-hero${project.heroImage ? ' project-hero--image-led' : ''}">
         <div class="project-heading">
-          <a class="breadcrumb" href="../${categoryFiles[categoryKey]}"> All ${categoryNames[categoryKey]}</a>
+          <a class="breadcrumb" href="../index.html#projects">All Work</a>
           <h1>${project.title}</h1>
           <p class="project-intro">${project.intro}</p>
         </div>
@@ -357,8 +324,9 @@ if (!project) {
         <dl class="project-facts">
           <div><dt>Category</dt><dd>${project.type}</dd></div>
           <div><dt>Scope</dt><dd>${project.services}</dd></div>
-          <div><dt>${project.location ? 'Location' : 'Year'}</dt><dd>${project.location || project.year || 'Placeholder'}</dd></div>
+          ${project.location ? `<div><dt>Location</dt><dd>${project.location}</dd></div>` : ''}
           <div><dt>Client</dt><dd>${project.client || 'Concept project'}</dd></div>
+          ${project.software ? `<div><dt>Software</dt><dd>${project.software}</dd></div>` : ''}
           ${project.credit ? `<div><dt>Creative Direction and Design</dt><dd>${project.credit}</dd></div>` : ''}
         </dl>
         <div class="project-story">
