@@ -421,7 +421,7 @@ h1, h2, h3 { color: var(--heading); }
 .project-pagination span { font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; }
 .project-pagination strong { font: 600 clamp(24px, 2.8vw, 40px)/1.05 "Chillax", "Supreme", sans-serif; }
 
-footer { padding: 72px clamp(24px, 6vw, 108px) 35px; background: var(--ink); color: var(--cream); }
+footer { padding: 72px clamp(24px, 6vw, 108px) 35px; background: var(--accent); color: var(--cream); }
 footer p { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
 footer > a { color: #fff; font: 600 clamp(26px, 3.2vw, 48px)/1.25 "Chillax", "Supreme", sans-serif; }
 footer small { display: block; margin-top: 70px; opacity: 0.65; }

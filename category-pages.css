@@ -58,7 +58,7 @@ h1 { margin:0; font: 600 clamp(34px,3.4vw,50px)/.95 "Chillax", "Supreme", sans-s
 .project-card:nth-child(4n) .project-image::before { left:-10%; top:-12%; }
 .empty-state { display:none; margin:80px 0; text-align:center; font: italic 600 27px "Chillax", "Supreme", sans-serif; }
 .empty-state.visible { display:block; }
-footer { background:var(--ink); color:var(--cream); padding:72px clamp(24px,6vw,108px) 35px; }
+footer { background:var(--accent); color:var(--cream); padding:72px clamp(24px,6vw,108px) 35px; }
 footer p { margin:0 0 10px; font-size:12px; text-transform:uppercase; letter-spacing:.14em; }
 footer>a { font: 600 clamp(26px,3.2vw,48px)/1.25 "Chillax", "Supreme", sans-serif; color:#fff; }
 footer small { display:block; margin-top:70px; opacity:.65; }
