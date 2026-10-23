@@ -6,17 +6,10 @@ nav a[aria-current="page"]::after { right: 0; }
 }
 .about-hero .hero-art {
   min-height: 720px;
-  background: var(--cream) url("assets/video/hero-background-poster.png") center / cover no-repeat;
+  background: var(--accent);
 }
 .about-hero-video {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  pointer-events: none;
+  display: none;
 }
 .about-hero .hero-art--portrait::after {
   z-index: 1;
@@ -63,8 +56,8 @@ nav a[aria-current="page"]::after { right: 0; }
 .credentials-heading h2 {
   max-width: 920px;
   margin: 0;
-  font: 600 clamp(38px, 4.2vw, 62px)/1.03 "Chillax", "Supreme", sans-serif;
-  letter-spacing: -0.045em;
+  font: 600 clamp(38px, 4.6vw, 70px)/.96 "DM Sans", sans-serif;
+  letter-spacing: -.06em;
 }
 
 .copy-columns {
@@ -94,32 +87,20 @@ nav a[aria-current="page"]::after { right: 0; }
 .practice-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
 }
 .practice-card {
-  min-height: 440px;
-  padding: 32px;
+  min-height: 390px;
+  padding: 28px 30px 30px;
   display: flex;
   flex-direction: column;
   position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  border: 1px solid var(--ink);
-  border-radius: 12px;
+  border: 0;
+  background: transparent;
 }
-.practice-card::after {
-  content: "";
-  width: 230px;
-  height: 230px;
-  position: absolute;
-  right: -75px;
-  bottom: -85px;
-  z-index: -1;
-  border-radius: 50%;
-  background: rgba(252, 251, 244, 0.7);
-  transition: transform 0.3s ease;
-}
-.practice-card:hover::after { transform: scale(1.18); }
+.practice-card + .practice-card { border-left: 1px solid var(--line); }
 .practice-card > span {
   font-size: 11px;
   font-weight: 600;
@@ -131,9 +112,9 @@ nav a[aria-current="page"]::after { right: 0; }
 }
 .practice-card p { max-width: 340px; margin: 0 0 36px; line-height: 1.55; }
 .practice-card strong { font-size: 13px; }
-.illustration-card { background: var(--blue); }
-.design-card { background: var(--yellow); }
-.mural-card { background: var(--orange); color: var(--cream); }
+.illustration-card > span { color: var(--blue); }
+.design-card > span { color: var(--accent); }
+.mural-card > span { color: var(--orange); }
 
 .experience-list { margin-top: 42px; }
 .experience-list article {
@@ -170,28 +151,24 @@ nav a[aria-current="page"]::after { right: 0; }
   gap: 10px;
 }
 .experience-downloads a {
-  min-width: 108px;
-  padding: 11px 18px;
+  min-width: 0;
+  padding: 0 0 5px;
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  border: 1px solid var(--ink);
-  border-radius: 999px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
   color: var(--ink);
   font-size: 13px;
   font-weight: 600;
   transition: background 0.2s ease, color 0.2s ease;
 }
 .experience-downloads a:first-child {
-  border-color: var(--orange);
-  background: var(--orange);
-  color: var(--cream);
+  color: var(--accent);
 }
 .experience-downloads a:hover,
 .experience-downloads a:focus-visible {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--cream);
+  color: var(--accent);
 }
 
 .credentials-section {
@@ -301,7 +278,8 @@ nav a[aria-current="page"]::after { right: 0; }
   .credentials-section { grid-template-columns: 1fr; }
   .about-section-label { max-width: 220px; }
   .practice-grid { grid-template-columns: 1fr; }
-  .practice-card { min-height: 350px; }
+  .practice-card { min-height: 300px; padding-left: 0; padding-right: 0; }
+  .practice-card + .practice-card { border-left: 0; border-top: 1px solid var(--line); }
   .copy-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .credentials-heading { grid-template-columns: 1fr; }
   .tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -349,7 +327,6 @@ nav a[aria-current="page"]::after { right: 0; }
     display: none;
   }
 
-  .practice-card::after,
   .experience-downloads a,
   .logo-list img { transition: none; }
   .logo-list img:hover { transform: none; }
