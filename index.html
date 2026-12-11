@@ -1,159 +1,165 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Selected work by Gargi Shingte, a Hamburg-based art director, graphic designer and illustrator working across graphic design, art direction, spatial design and illustration." />
-    <title>Work - Gargi Shingte</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="category-pages.css?v=20260729p" />
-    <link rel="stylesheet" href="work-page.css?v=20261023a" />
-    <script src="i18n.js?v=20260729g" defer></script>
-  </head>
-  <body class="work-page-body">
-    <header class="site-header">
-      <a class="wordmark" href="index.html" aria-label="Gargi Shingte, work">Gargi<span>.</span></a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><i></i><i></i></button>
-      <nav id="site-nav" aria-label="Main navigation">
-        <a href="index.html" aria-current="page">Work</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </header>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gargi Shingte — Art Director, Grafikdesignerin &amp; Illustratorin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=46" />
+</head>
+<body class="has-dark-hero">
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
 
-    <main>
-      <section class="work-hero">
-        <video class="work-hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-background-poster.png" aria-hidden="true">
-          <source src="assets/video/hero-background.m4v" type="video/mp4" />
-        </video>
-        <div class="work-hero-copy">
-          <h1>Art Director, Graphic Designer &amp; Illustrator</h1>
-          <p>Hamburg-based with 5+ years of experience and an MA in Visual Communication, I create clear, engaging work across branding, editorial design and illustration.</p>
-          <a class="open-to-work" href="contact.html" aria-label="Open to work in Hamburg, Germany. View contact options."><i aria-hidden="true"></i><span>Open to work · Hamburg, Germany</span></a>
-          <div class="work-hero-actions" aria-label="Portfolio actions">
-            <a class="hero-action hero-action--primary" href="#projects">View selected work</a>
-            <a class="hero-action" href="mailto:gargi.shingte@gmail.com">Start a conversation</a>
+  <!-- Minimal Top Bar (larger + DE/EN switch) -->
+  <header class="topbar">
+    <a href="#top" class="wordmark">gargi</a>
+    <div class="topbar-right">
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a href="./work.html" data-i18n="navWork">Arbeit</a>
+        <a href="./about.html" data-i18n="navAbout">Über mich</a>
+        <a href="#contact" data-i18n="navContact">Kontakt</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Sprache / Language">
+        <button type="button" class="lang-btn is-active" data-set-lang="de" aria-pressed="true">DE</button>
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Bleed Crisp Background Portrait (Zero Overlay) + Left/Right Split Text -->
+    <section class="gravity-hero" aria-label="Gargi Shingte — Art Director, Grafikdesignerin und Illustratorin">
+      <div class="hero-bg-wrap" aria-hidden="true">
+        <img
+          src="./assets/gargi-hero-aubergine.jpg"
+          alt="Gargi Shingte holding colourful art markers"
+          class="hero-bg-img"
+        />
+        <span class="hero-edge-vignette"></span>
+      </div>
+
+      <div class="hero-duo" id="heroRoles">
+        <!-- Left Side: Full Kinetic Statement + Specialty Pills -->
+        <div class="hero-left">
+          <p class="mobius-statement">
+            <span class="m-chunk m-chunk--from-left" data-i18n="heroLine1">Ideen werden</span>
+            <span class="m-chunk m-chunk--from-right" data-i18n="heroLine2">zu Identitäten,</span>
+            <span class="m-chunk m-chunk--from-top" data-i18n="heroLine3">Geschichten
+und Bildern.</span>
+          </p>
+
+          <div class="pen-highlights" aria-label="Branding, Editorial, Marketing">
+            <span class="pen-hl">BRANDING</span>
+            <span class="pen-hl">EDITORIAL</span>
+            <span class="pen-hl">MARKETING</span>
           </div>
         </div>
+      </div>
 
-        <div class="work-feature" aria-label="Featured Graphic Design and Art Direction projects">
-          <div class="work-feature-slides">
-            <a class="work-feature-slide active" href="projects/editorial-sales-publication.html" aria-hidden="false">
-              <div class="work-feature-media"><img src="assets/images/design/optimized/editorial/editorial-overview.webp" alt="Brand-Coherent Editorial Campaign publication collection" fetchpriority="high" /></div>
-              <span><small>Editorial &amp; Information Design</small><strong>Brand-Coherent Editorial Campaign</strong></span>
-            </a>
-            <a class="work-feature-slide" href="projects/cube-fold-sales-brochure.html" aria-hidden="true" tabindex="-1">
-              <div class="work-feature-media"><img src="assets/images/design/optimized/interaction/interaction-open-guide.webp" alt="Open cube-fold sales brochure showing its connected information panels" /></div>
-              <span><small>Editorial &amp; Information Design</small><strong>Cube-Fold Sales Brochure</strong></span>
-            </a>
-            <a class="work-feature-slide" href="projects/shanghai-anniversary-identity.html" aria-hidden="true" tabindex="-1">
-              <div class="work-feature-media"><img src="assets/images/design/optimized/event/event-logo-dark.webp" alt="Ten years of Cosphatec Shanghai anniversary identity" /></div>
-              <span><small>Brand Campaigns &amp; Art Direction</small><strong>10-Year Anniversary Campaign</strong></span>
-            </a>
-            <a class="work-feature-slide" href="projects/advertising-marketing-assets.html" aria-hidden="true" tabindex="-1">
-              <div class="work-feature-media"><img src="assets/images/design/optimized/advertising/advertising-banner-overview.webp" alt="Coordinated advertising banner designs shown as a campaign family" /></div>
-              <span><small>Brand Campaigns &amp; Art Direction</small><strong>Advertising Campaign Assets</strong></span>
-            </a>
-            <a class="work-feature-slide" href="projects/motion-video.html" aria-hidden="true" tabindex="-1">
-              <div class="work-feature-media"><img src="assets/images/design/optimized/motion/motion-explainer.webp?v=20260728b" alt="Motion and video project combining product footage and explainer animation" /></div>
-              <span><small>Motion &amp; Digital Communication</small><strong>Motion &amp; Video Design</strong></span>
-            </a>
+      <!-- Bottom-Right gravity-design.de Signature -->
+      <div class="hero-signature">
+        <span class="hero-signature__name">Gargi Shingte</span>
+        <span class="hero-signature__role" data-i18n="heroRoleShort">Art Director, Grafikdesignerin &amp; Illustratorin</span>
+      </div>
+
+      <!-- Minimal gravity-design.de scroll cue -->
+      <a href="#about" class="scroll-cue" aria-label="Scroll to intro">
+        <span class="scroll-cue__line"></span>
+        <span class="scroll-cue__dot"></span>
+      </a>
+
+      <!-- Smooth curved bottom arc transitioning into Section 2 (#F8F9FB) -->
+      <div class="bottom-arc" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+          <path d="M0,80 C440,0 1000,0 1440,80 L1440,80 L0,80 Z" fill="#F8F9FB" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 2: Condensed Recruiter Intro
+         ===================================================== -->
+    <section class="intro-section" id="about" aria-labelledby="introHeading">
+      <div class="intro-container">
+        <div class="intro-left">
+          <span class="intro-pill" data-i18n="introPill">Hamburg, DE · Sofort verfügbar</span>
+          <h2 class="intro-greeting" id="introHeading">
+            <span data-i18n="introGreeting">Hallo! Ich bin</span> <span class="intro-accent">Gargi.</span>
+          </h2>
+        </div>
+
+        <div class="intro-right">
+          <p class="intro-lead" data-i18n-html="introLead">
+            Art Director, Grafikdesignerin &amp; Illustratorin mit <strong>über 5 Jahren Erfahrung</strong>, einem <strong>MA Visual Communication (1,3)</strong> und einem Hintergrund in der <strong>internen Revision</strong> – für strategische Klarheit und gestalterisches Handwerk.
+          </p>
+          <div class="intro-links">
+            <a href="./about.html" class="intro-btn intro-btn--primary" data-i18n="introMore">Mehr über mich →</a>
+            <a href="https://gargishingte.de/output/pdf/Gargi%20Shingte_Lebenslauf.pdf" target="_blank" rel="noopener" class="intro-btn intro-btn--ghost" id="introCvBtn" data-i18n="introCv">Lebenslauf (DE) ↗</a>
+            <a href="https://www.linkedin.com/in/gargishingte/" target="_blank" rel="noopener" class="intro-btn intro-btn--ghost">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 3: Work Across Disciplines
+         ===================================================== -->
+    <section class="work-section" id="work" aria-labelledby="workHeading">
+      <div class="work-shell">
+        <div class="work-header">
+          <h2 class="work-title" id="workHeading" data-i18n="workTitle">Arbeit über Disziplinen</h2>
+        </div>
+
+        <div class="work-stage-grid" id="workViewIndex">
+          <div>
+            <ol class="work-index" id="workIndex" aria-label="Project list"></ol>
+            <div style="margin-top: 32px;">
+              <a href="./work.html" class="intro-btn intro-btn--ghost" data-i18n="allProjects">Alle Projekte</a>
+            </div>
           </div>
 
-          <div class="work-feature-footer">
-            <div class="work-feature-controls" role="group" aria-label="Choose a featured project">
-              <button class="active" type="button" aria-label="Show Brand-Coherent Editorial Campaign" aria-pressed="true"></button>
-              <button type="button" aria-label="Show Cube-Fold Sales Brochure" aria-pressed="false"></button>
-              <button type="button" aria-label="Show 10-Year Anniversary Campaign" aria-pressed="false"></button>
-              <button type="button" aria-label="Show Advertising Campaign Assets" aria-pressed="false"></button>
-              <button type="button" aria-label="Show Motion and Video Design" aria-pressed="false"></button>
+          <div class="work-spotlight" id="workSpotlight">
+            <button type="button" class="spotlight-frame" id="spotlightFrame" aria-label="Open selected case study">
+              <div class="spotlight-media" id="spotlightMedia"></div>
+            </button>
+            <div class="spotlight-caption">
+              <h3 class="spotlight-title" id="spotlightTitle"></h3>
+              <button type="button" class="spotlight-link" id="spotlightOpenBtn" data-i18n="viewCaseStudy">Case Study ansehen →</button>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <ul class="work-credentials" aria-label="Professional highlights">
-          <li><strong>MA Visual Communication</strong><span>Grade 1.3 · Top of class</span></li>
-          <li><strong>Former Studio Founder</strong><span>5+ years of experience</span></li>
-          <li><strong>Published Illustrator</strong><span>Zula Tribe · 2026</span></li>
-        </ul>
-      </section>
-
-      <section class="portfolio work-portfolio" id="projects">
-        <div class="work-heading">
-          <p class="eyebrow">Portfolio</p>
-          <h2>Work across disciplines.</h2>
-          <p>Explore selected projects by area of practice. Projects tagged Art Direction reflect concept development and visual oversight alongside hands-on design.</p>
+    <!-- =====================================================
+         SECTION 4: Contact & Footer
+         ===================================================== -->
+    <section class="contact-section" id="contact" aria-labelledby="contactHeading">
+      <div class="contact-shell">
+        <p class="contact-eyebrow" data-i18n="contactEyebrow">Verfügbarkeit · Hamburg &amp; Remote</p>
+        <h2 class="contact-heading" id="contactHeading" data-i18n="contactTitle">Lassen Sie uns die nächste Idee klar, durchdacht und unvergesslich machen.</h2>
+        <p class="contact-sub" data-i18n="contactSub">
+          Sofort verfügbar für Festanstellung oder Freelance-Projekte als Art Director &amp; Grafikdesignerin in Hamburg und international.
+        </p>
+        <div class="contact-actions">
+          <a href="mailto:gargi.shingte@gmail.com" class="intro-btn intro-btn--primary">gargi.shingte@gmail.com ↗</a>
+          <button type="button" class="intro-btn intro-btn--ghost" id="copyEmailBtn" data-i18n="copyEmail" style="background:transparent;cursor:pointer;">E-Mail kopieren</button>
+          <a href="https://www.linkedin.com/in/gargishingte/" target="_blank" rel="noopener" class="intro-btn intro-btn--ghost">LinkedIn ↗</a>
+          <a href="https://gargishingte.de/output/pdf/Gargi%20Shingte_Lebenslauf.pdf" target="_blank" rel="noopener" class="intro-btn intro-btn--ghost">Lebenslauf (DE) ↗</a>
+          <a href="https://gargishingte.de/output/pdf/Gargi%20Shingte_CV.pdf" target="_blank" rel="noopener" class="intro-btn intro-btn--ghost">CV (EN) ↗</a>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <div class="filter-bar">
-          <div class="filters" role="group" aria-label="Filter portfolio projects">
-            <button class="active" data-filter="all" aria-pressed="true">All Work</button>
-            <button data-filter="graphic-design" aria-pressed="false">Graphic Design</button>
-            <button data-filter="art-direction" aria-pressed="false">Art Direction</button>
-            <button data-filter="spatial-design" aria-pressed="false">Spatial Design</button>
-            <button data-filter="illustration" aria-pressed="false">Illustration</button>
-          </div>
-          <p class="result-count" aria-live="polite"></p>
-        </div>
+  <footer class="site-footer">
+    <span>© 2026 Gargi Shingte · Hamburg</span>
+    <span>Art Direction · Grafikdesign · Illustration</span>
+  </footer>
 
-        <div class="projects">
-          <a class="project-card" data-category="graphic-design art-direction" href="projects/editorial-sales-publication.html">
-            <div class="project-image project-cover"><img src="assets/images/design/optimized/editorial/editorial-overview.webp" alt="Editorial formulation publication displayed as a complete collection of spreads" /></div>
-            <div class="project-info"><div><p class="project-type">Editorial &amp; Information Design</p><h2>Brand-Coherent Editorial Campaign</h2><p class="project-summary">A technical publication translated into a clear editorial and campaign system.</p><ul class="project-disciplines"><li>Graphic Design</li><li>Art Direction</li></ul></div></div>
-          </a>
-
-          <a class="project-card" data-category="graphic-design art-direction" href="projects/cube-fold-sales-brochure.html">
-            <div class="project-image project-cover"><img src="assets/images/design/optimized/interaction/interaction-open-guide.webp" alt="Preservative guide opened into its flower-like cube-fold format" /></div>
-            <div class="project-info"><div><p class="project-type">Editorial &amp; Information Design</p><h2>Cube-Fold Sales Brochure</h2><p class="project-summary">Dense technical information transformed into an intuitive, tactile sales tool.</p><ul class="project-disciplines"><li>Graphic Design</li><li>Art Direction</li></ul></div></div>
-          </a>
-
-          <a class="project-card" data-category="graphic-design art-direction" href="projects/shanghai-anniversary-identity.html">
-            <div class="project-image project-cover"><img src="assets/images/design/optimized/event/event-logo-dark.webp" alt="Ten years of Cosphatec Shanghai anniversary identity" /></div>
-            <div class="project-info"><div><p class="project-type">Brand Campaigns &amp; Art Direction</p><h2>10-Year Anniversary Campaign</h2><p class="project-summary">A commemorative identity developed across events, merchandise and digital communication.</p><ul class="project-disciplines"><li>Graphic Design</li><li>Art Direction</li></ul></div></div>
-          </a>
-
-          <a class="project-card" data-category="graphic-design art-direction" href="projects/advertising-marketing-assets.html">
-            <div class="project-image project-cover"><img src="assets/images/design/optimized/advertising/advertising-banner-overview.webp" alt="Coordinated advertising banner designs shown as a campaign family" /></div>
-            <div class="project-info"><div><p class="project-type">Brand Campaigns &amp; Art Direction</p><h2>Advertising Campaign Assets</h2><p class="project-summary">Brand-led campaign communication adapted across international formats and channels.</p><ul class="project-disciplines"><li>Graphic Design</li><li>Art Direction</li></ul></div></div>
-          </a>
-
-          <a class="project-card" data-category="graphic-design art-direction" href="projects/motion-video.html">
-            <div class="project-image project-cover"><img src="assets/images/design/optimized/motion/motion-explainer.webp?v=20260728b" alt="Motion and video portfolio frames combining product footage and 2D explainer animation" /></div>
-            <div class="project-info"><div><p class="project-type">Motion &amp; Digital Communication</p><h2>Motion &amp; Video Design</h2><p class="project-summary">Technical and product stories communicated through animation, editing and motion.</p><ul class="project-disciplines"><li>Graphic Design</li><li>Art Direction</li></ul></div></div>
-          </a>
-
-          <a class="project-card" data-category="spatial-design" href="projects/sufna.html">
-            <div class="project-image project-cover"><img src="assets/images/Murals/optimized/sufna/sufna-night-view.webp" alt="Completed moonlit beachside café mural created for Sufna" /></div>
-            <div class="project-info"><div><p class="project-type">Hospitality</p><h2>Beachside Café Mural</h2><p class="project-summary">A dreamlike, site-specific mural designed and hand-painted for a beachside café.</p><ul class="project-disciplines"><li>Spatial Design</li></ul></div></div>
-          </a>
-
-          <a class="project-card" data-category="spatial-design" href="projects/naturals-hq.html">
-            <div class="project-image project-cover"><img src="assets/images/Murals/optimized/naturals-hq/naturals-hq-overview.webp" alt="Completed fruit-inspired workplace mural at Naturals Ice Cream headquarters" /></div>
-            <div class="project-info"><div><p class="project-type">Workplace</p><h2>Ice Cream Headquarters Mural</h2><p class="project-summary">A large-scale workplace mural celebrating the brand’s natural fruits and flavours.</p><ul class="project-disciplines"><li>Spatial Design</li></ul></div></div>
-          </a>
-
-          <a class="project-card" data-category="spatial-design" href="projects/simrose.html">
-            <div class="project-image project-cover"><img src="assets/images/Murals/optimized/simrose/simrose-overview.webp" alt="Tropical fruit tree mural created for a beachside resort in South Goa" /></div>
-            <div class="project-info"><div><p class="project-type">Hospitality</p><h2>Tropical Resort Mural</h2><p class="project-summary">A tropical botanical mural connecting a South Goa resort with its surroundings.</p><ul class="project-disciplines"><li>Spatial Design</li></ul></div></div>
-          </a>
-
-          <a class="project-card" data-category="illustration" href="projects/zula-childrens-book.html">
-            <div class="project-image project-cover"><img src="assets/images/Illustration/optimized/zula/zula-process-03-final.webp?v=20260728e" alt="Finished mixed-media children’s book illustration of two young characters in a vibrant green landscape" /></div>
-            <div class="project-info"><div><p class="project-type">Children’s Book Illustration</p><h2>Zula Children’s Book</h2><p class="project-summary">A published picture book developed through drawing, painting and digital composition.</p><ul class="project-disciplines"><li>Illustration</li></ul></div></div>
-          </a>
-        </div>
-        <p class="empty-state">No projects in this category yet.</p>
-      </section>
-    </main>
-
-    <footer>
-      <p>Have a project in mind?</p>
-      <a href="mailto:gargi.shingte@gmail.com">gargi.shingte@gmail.com</a>
-      <small>© <span id="year"></span> Gargi Shingte</small>
-    </footer>
-    <script src="category-pages.js?v=20260728b"></script>
-    <script src="work-page.js?v=20260729g"></script>
-  </body>
+  <script src="./data.js?v=45"></script>
+  <script src="./app.js?v=45"></script>
+</body>
 </html>

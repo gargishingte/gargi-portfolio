@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alle Projekte — Gargi Shingte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=43" />
+  <style>
+    body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .all-work-page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 136px clamp(20px, 5vw, 72px) 120px;
+    }
+
+    .all-work-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .all-work-title {
+      margin: 0;
+      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    /* Full-Screen Oversized Project Visual Boxes */
+    .oversized-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(64px, 9vw, 112px);
+    }
+
+    .oversized-project {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .oversized-media {
+      width: 100%;
+      height: clamp(380px, 72vh, 760px);
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(24, 26, 31, 0.05);
+      box-shadow: 0 28px 64px rgba(24, 26, 31, 0.1);
+    }
+
+    .oversized-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .oversized-project:hover .oversized-media img {
+      transform: scale(1.025);
+    }
+
+    .oversized-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 0 6px;
+    }
+
+    .oversized-title {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.4vw, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .oversized-project:hover .oversized-title {
+      color: var(--accent);
+    }
+
+    .oversized-meta {
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    @media (max-width: 720px) {
+      .oversized-media {
+        height: 52vh;
+        min-height: 300px;
+        border-radius: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
+  <header class="topbar is-scrolled">
+    <a href="./index.html" class="wordmark">gargi</a>
+    <div class="topbar-right">
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a href="./work.html" class="is-current" data-i18n="navWork">Arbeit</a>
+        <a href="./about.html" data-i18n="navAbout">Über mich</a>
+        <a href="./index.html#contact" data-i18n="navContact">Kontakt</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Sprache / Language">
+        <button type="button" class="lang-btn is-active" data-set-lang="de" aria-pressed="true">DE</button>
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="all-work-page">
+    <div class="all-work-header">
+      <h1 class="all-work-title" data-i18n="allProjects">Alle Projekte</h1>
+
+      <div class="work-filters" id="gridFilterBar" role="tablist" aria-label="Filter projects by discipline">
+        <button type="button" class="work-filter is-active" data-filter="All" role="tab" aria-selected="true" data-i18n="filterAll">Alle</button>
+        <button type="button" class="work-filter" data-filter="Art Direction" role="tab" aria-selected="false" data-i18n="filterArt">Art Direction</button>
+        <button type="button" class="work-filter" data-filter="Editorial" role="tab" aria-selected="false" data-i18n="filterEditorial">Editorial</button>
+        <button type="button" class="work-filter" data-filter="Spatial Design" role="tab" aria-selected="false" data-i18n="filterSpatial">Raumgestaltung</button>
+        <button type="button" class="work-filter" data-filter="Illustration" role="tab" aria-selected="false" data-i18n="filterIllustration">Illustration</button>
+      </div>
+    </div>
+
+    <div class="oversized-list" id="oversizedList"></div>
+  </main>
+
+  <script src="./data.js?v=43"></script>
+  <script>
+    (() => {
+      const { projects, i18n } = window.GARGI_DATA;
+      let currentLang = localStorage.getItem('gargi_lang') || 'de';
+      let activeFilter = 'All';
+
+      const listEl = document.getElementById('oversizedList');
+      const filterBar = document.getElementById('gridFilterBar');
+
+      function renderList() {
+        const isDe = currentLang === 'de';
+        const list = activeFilter === 'All'
+          ? projects
+          : projects.filter((p) => p.disciplines.includes(activeFilter));
+
+        listEl.innerHTML = list.map((p, i) => `
+          <a href="./project.html?id=${p.id}" class="oversized-project">
+            <div class="oversized-media">
+              <img src="${p.images[0]}" alt="${isDe ? p.titleDe : p.title}" loading="${i === 0 ? 'eager' : 'lazy'}" />
+            </div>
+            <div class="oversized-bar">
+              <h2 class="oversized-title">${String(i + 1).padStart(2, '0')} · ${isDe ? p.titleDe : p.title}</h2>
+              <span class="oversized-meta">${isDe ? p.groupDe : p.group} · ${p.year}</span>
+            </div>
+          </a>
+        `).join('');
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('gargi_lang', lang);
+        document.documentElement.lang = lang;
+        const dict = i18n[lang];
+        document.title = `${dict.allProjects} — Gargi Shingte`;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
+        });
+        document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+          const active = btn.dataset.setLang === lang;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        renderList();
+      }
+
+      document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.setLang));
+      });
+
+      filterBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.work-filter');
+        if (!btn) return;
+        activeFilter = btn.dataset.filter;
+        filterBar.querySelectorAll('.work-filter').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        renderList();
+      });
+
+      applyLanguage(currentLang);
+    })();
+  </script>
+</body>
+</html>

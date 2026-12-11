@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study — Gargi Shingte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=13" />
+  <style>
+    body {
+      background: var(--bg);
+    }
+
+    .case-page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 128px clamp(24px, 6vw, 80px) 100px;
+    }
+
+    .case-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 36px;
+      border-bottom: 1px solid rgba(140, 74, 110, 0.3);
+      padding-bottom: 3px;
+    }
+
+    .case-eyebrow {
+      margin: 0 0 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .case-title {
+      margin: 0 0 18px;
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 22ch;
+    }
+
+    .case-summary {
+      margin: 0 0 40px;
+      font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 62ch;
+    }
+
+    .case-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding: 24px 0;
+      border-top: 1px solid rgba(36, 28, 32, 0.12);
+      border-bottom: 1px solid rgba(36, 28, 32, 0.12);
+      margin-bottom: 48px;
+      font-size: 0.92rem;
+    }
+
+    .case-specs strong {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .case-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .gallery-item {
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: zoom-in;
+      border-radius: 16px;
+      overflow: hidden;
+      display: block;
+      box-shadow: 0 20px 50px rgba(36, 28, 32, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 26px 60px rgba(36, 28, 32, 0.14);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      background: rgba(36, 28, 32, 0.04);
+    }
+
+    .gallery-item.is-wide {
+      grid-column: span 2;
+    }
+
+    .case-next {
+      margin-top: 84px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(36, 28, 32, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .case-next__label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .case-next__link {
+      font-size: clamp(1.3rem, 2.4vw, 2rem);
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    /* Fullscreen Lightbox (<dialog>) */
+    .lightbox {
+      width: 100vw;
+      height: 100vh;
+      max-width: 100vw;
+      max-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      border: none;
+      background: rgba(18, 14, 17, 0.94);
+      color: #FAF1E5;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lightbox[open] {
+      display: flex;
+    }
+
+    .lightbox__bar {
+      width: 100%;
+      max-width: 1360px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .lightbox__count {
+      opacity: 0.72;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+
+    .lightbox__btn {
+      border: 1px solid rgba(250, 241, 229, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FAF1E5;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .lightbox__btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .lightbox__stage {
+      flex: 1;
+      width: 100%;
+      max-width: 1360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      min-height: 0;
+      padding: 16px 0;
+    }
+
+    .lightbox__img {
+      max-width: calc(100% - 120px);
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .case-specs,
+      .case-gallery {
+        grid-template-columns: 1fr;
+      }
+      .gallery-item.is-wide {
+        grid-column: span 1;
+      }
+      .lightbox__img {
+        max-width: 100%;
+      }
+      .lightbox__nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
+  <header class="topbar is-scrolled">
+    <a href="./index.html" class="wordmark">gargi</a>
+    <div class="topbar-right">
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a href="./work.html" data-i18n="navWork">Arbeit</a>
+        <a href="./about.html" data-i18n="navAbout">Über mich</a>
+        <a href="./index.html#contact" data-i18n="navContact">Kontakt</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Sprache / Language">
+        <button type="button" class="lang-btn is-active" data-set-lang="de" aria-pressed="true">DE</button>
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="case-page" id="casePage">
+    <a href="./index.html#work" class="case-back" data-i18n="backWork">← Zurück zu Arbeit über Disziplinen</a>
+    <div id="caseContent"></div>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Full screen image viewer">
+    <div class="lightbox__bar">
+      <span class="lightbox__count" id="lightboxCount"></span>
+      <button type="button" class="lightbox__btn" id="lightboxClose" aria-label="Close lightbox">Close ✕</button>
+    </div>
+    <div class="lightbox__stage">
+      <button type="button" class="lightbox__btn lightbox__nav" id="lightboxPrev" aria-label="Previous image">‹</button>
+      <img src="" alt="" class="lightbox__img" id="lightboxImg" />
+      <button type="button" class="lightbox__btn lightbox__nav" id="lightboxNext" aria-label="Next image">›</button>
+    </div>
+    <div class="lightbox__bar" style="justify-content:center;opacity:0.65;font-size:0.78rem;">
+      Click outside or press Esc to close · Use ← / → keys to navigate
+    </div>
+  </dialog>
+
+  <script src="./data.js?v=11"></script>
+  <script>
+    (() => {
+      const cursor = document.getElementById('customCursor');
+      const finePointer =
+        window.matchMedia('(pointer: fine)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (finePointer && cursor) {
+        document.body.classList.add('has-custom-cursor');
+        let tx = -100, ty = -100, cx = -100, cy = -100;
+        document.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; cursor.classList.add('is-visible'); });
+        document.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
+        document.addEventListener('pointerover', (e) => cursor.classList.toggle('is-hover', Boolean(e.target.closest('a, button'))));
+        (function loop() { cx += (tx - cx) * 0.25; cy += (ty - cy) * 0.25; cursor.style.left = cx + 'px'; cursor.style.top = cy + 'px'; requestAnimationFrame(loop); })();
+      }
+
+      const { projects, i18n } = window.GARGI_DATA;
+      let currentLang = localStorage.getItem('gargi_lang') || 'de';
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const idx = Math.max(0, projects.findIndex((p) => p.id === id));
+      const proj = projects[idx] || projects[0];
+      const nextProj = projects[(idx + 1) % projects.length];
+
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbCount = document.getElementById('lightboxCount');
+      const lbClose = document.getElementById('lightboxClose');
+      const lbPrev = document.getElementById('lightboxPrev');
+      const lbNext = document.getElementById('lightboxNext');
+      let lbIndex = 0;
+
+      function showLbImage(i) {
+        const title = currentLang === 'de' ? proj.titleDe : proj.title;
+        lbIndex = (i + proj.images.length) % proj.images.length;
+        lbImg.src = proj.images[lbIndex];
+        lbImg.alt = `${title} ${lbIndex + 1}`;
+        lbCount.textContent = `${lbIndex + 1} / ${proj.images.length} · ${title}`;
+      }
+
+      function renderCase() {
+        const isDe = currentLang === 'de';
+        const dict = i18n[currentLang];
+        const title = isDe ? proj.titleDe : proj.title;
+        const group = isDe ? proj.groupDe : proj.group;
+        const summary = isDe ? proj.summaryDe : proj.summary;
+        const role = isDe ? proj.roleDe : proj.role;
+        const deliverables = isDe ? proj.deliverablesDe : proj.deliverables;
+        const nextTitle = isDe ? nextProj.titleDe : nextProj.title;
+
+        document.title = `${title} — Gargi Shingte`;
+
+        const galleryHtml = proj.images.map((src, i) => `
+          <button type="button" class="gallery-item ${i === 0 ? 'is-wide' : ''}" data-lb-idx="${i}" aria-label="${title} ${i + 1}">
+            <img src="${src}" alt="${title} visual ${i + 1}" loading="${i === 0 ? 'eager' : 'lazy'}" />
+          </button>
+        `).join('');
+
+        document.getElementById('caseContent').innerHTML = `
+          <p class="case-eyebrow">${group} · ${proj.year}</p>
+          <h1 class="case-title">${title}</h1>
+          <p class="case-summary">${summary}</p>
+          <div class="case-specs">
+            <div><strong>${dict.clientLabel}</strong>${proj.client}</div>
+            <div><strong>${dict.roleLabel}</strong>${role}</div>
+            <div><strong>${dict.deliverablesLabel}</strong>${deliverables.join(' · ')}</div>
+          </div>
+          <div class="case-gallery">
+            ${galleryHtml}
+          </div>
+          <div class="case-next">
+            <div>
+              <span class="case-next__label">${dict.nextProject}</span>
+              <a href="./project.html?id=${nextProj.id}" class="case-next__link">${nextTitle} →</a>
+            </div>
+            <a href="./index.html#work" class="case-back" style="margin:0;">${dict.allProjects}</a>
+          </div>
+        `;
+
+        document.querySelectorAll('[data-lb-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            showLbImage(Number(btn.dataset.lbIdx));
+            lightbox.showModal();
+          });
+        });
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('gargi_lang', lang);
+        document.documentElement.lang = lang;
+        const dict = i18n[lang];
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
+        });
+        document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+          const active = btn.dataset.setLang === lang;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        renderCase();
+      }
+
+      document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.setLang));
+      });
+
+      lbPrev.addEventListener('click', () => showLbImage(lbIndex - 1));
+      lbNext.addEventListener('click', () => showLbImage(lbIndex + 1));
+      lbClose.addEventListener('click', () => lightbox.close());
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox || e.target.classList.contains('lightbox__stage')) {
+          lightbox.close();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.open) return;
+        if (e.key === 'ArrowLeft') showLbImage(lbIndex - 1);
+        if (e.key === 'ArrowRight') showLbImage(lbIndex + 1);
+      });
+
+      applyLanguage(currentLang);
+    })();
+  </script>
+</body>
+</html>
